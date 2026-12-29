@@ -1,3 +1,13 @@
+git status --short
+git diff -- css/caotea.css js/app.js
+
+git log --oneline -- css/caotea.css js/app.js
+git show <ma-commit> -- css/caotea.css js/app.js
+
+git show giúp xem chính xác commit đó đã sửa gì. Nếu muốn lấy lại nguyên file từ commit cũ, có thể dùng:
+git restore --source=<ma-commit> -- css/caotea.css
+----------------------------------------------------------------------------------------------------------------------------
+
 .page 
     bỏ background: linear-gradient(180deg, rgba(10, 6, 5, 0.55), rgba(10, 6, 5, 0.85));
 
