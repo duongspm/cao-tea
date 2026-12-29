@@ -8,10 +8,10 @@ window.SHOP = {
   mapQuery: "Thành phố Hồ Chí Minh"              // TODO: địa chỉ thật
 };
 window.SLIDES = [ // item = đúng tên món trong MENU
-  { item:"Bạc Xỉu", desc:"Nhiều sữa, thơm vị cà phê, uống mát và êm.", image:img("latte"), bit:img("coffee-bean"), bg:"#6b442a", accent:"#f4d5b0" },
-  { item:"Trà Sữa Choco", desc:"Sô cô la đậm, sữa béo và đá lạnh.", image:img("chocolate"), bit:img("coffee-bean"), bg:"#3f2018", accent:"#e9bf9f" },
-  { item:"Matcha Latte", desc:"Matcha xanh đậm vị trên nền sữa tươi.", image:img("matcha"), bit:img("leaf"), bg:"#3d5a2c", accent:"#dcebb0" },
-  { item:"Trà Tắc Xí Muội", desc:"Chua ngọt, mặn nhẹ vị xí muội, giải khát.", image:img("lemon-tea"), bit:img("lemon"), bg:"#9a4f14", accent:"#ffe09a" }
+  { item:"Bạc Xỉu", title:["Bạc Xỉu","& Sữa Tươi"], desc:"Nhiều sữa, thơm vị cà phê, uống mát và êm.", image:img("latte"), bit:img("coffee-bean"), bg:"#6b442a", accent:"#f4d5b0" },
+  { item:"Trà Sữa Choco", title:["Trà Sữa","& Choco Đậm"], desc:"Sô cô la đậm, sữa béo và đá lạnh.", image:img("chocolate"), bit:img("coffee-bean"), bg:"#3f2018", accent:"#e9bf9f" },
+  { item:"Matcha Latte", title:["Matcha Latte","& Trà Xanh"], desc:"Matcha xanh đậm vị trên nền sữa tươi.", image:img("matcha"), bit:img("leaf"), bg:"#3d5a2c", accent:"#dcebb0" },
+  { item:"Trà Tắc Xí Muội", title:["Trà Tắc","& Xí Muội"], desc:"Chua ngọt, mặn nhẹ vị xí muội, giải khát.", image:img("lemon-tea"), bit:img("lemon"), bg:"#9a4f14", accent:"#ffe09a" }
 ];
 window.CATS = { coffee:["Cà phê","latte"], tea:["Trà","lemon-tea"], milk:["Trà sữa","chocolate"], latte:["Latte","matcha"] };
 const list = s => s.split(";").map(x => { const [n,p] = x.split(":"); return { name:n, price:+p }; });
@@ -27,3 +27,7 @@ window.OPTIONS = {
   sugar: ["100%","70%","50%","30%","0%"],
   ice: ["Đá bình thường","Ít đá","Không đá"]
 };
+
+window.SHOP.facebook = "https://facebook.com/";  // TODO: link trang Facebook của quán
+window.DRINKS = SLIDES.map((s, i) => ({ id:["latte","chocolate","matcha","tea"][i], item:s.item, titleTop:s.title[0], titleBottom:s.title[1], desc:s.desc, marquee:s.item, image:s.image, particle:["bean","bean","leaf","lemon"][i], accent:["#c9a46a","#c79a7a","#b7c98a","#e0b458"][i] }));
+window.PARTICLE_SRC = { bean:img("coffee-bean"), leaf:img("leaf"), lemon:img("lemon") };

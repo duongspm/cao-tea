@@ -1,0 +1,7 @@
+.page 
+    bỏ background: linear-gradient(180deg, rgba(10, 6, 5, 0.55), rgba(10, 6, 5, 0.85));
+
+    bỏ background: linear-gradient(180deg, #fffcf78c, #fffcf7e6);
+
+menu pc fontsize to hơn xíu
+    .nav { font-size: 18px;}
