@@ -160,9 +160,9 @@
 }
 .product__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .product__name { font-family: var(--serif); font-weight: 400; font-size: 22px; }
-.product__desc { font-size: 12.5px; color: var(--muted); }
+.product__desc { font-size: 14.5px; color: var(--muted); }
 .product__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 18px; }
-.product__price { font-family: var(--serif); font-size: 20px; color: var(--accent); }
+.product__price { font-family: var(--serif); font-size: 24px; color: var(--accent); }
 .add-btn {
   height: 38px; padding: 0 18px;
   border: 1px solid var(--line);
@@ -267,6 +267,36 @@ body.cart-open .cart-overlay { opacity: 1; pointer-events: auto; }
 .cart__head { display: flex; align-items: center; justify-content: space-between; padding: 28px 28px 18px; border-bottom: 1px solid var(--line); }
 .cart__head h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; }
 .cart__close { background: none; border: 0; color: var(--text); font-size: 30px; line-height: 1; cursor: pointer; }
+.cart__close {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.4s var(--ease);
+}
+
+.cart__close:hover {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent);
+  transform: rotate(90deg) scale(1.05);
+}
+
+.cart__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .cart__list { list-style: none; flex: 1; overflow-y: auto; padding: 8px 28px; }
 .cart__empty { padding: 30px 28px; color: var(--muted); font-size: 14px; }
 .cart-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(244, 236, 226, 0.1); }

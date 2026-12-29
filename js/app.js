@@ -21,6 +21,11 @@ const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("
 /* Cuộn mượt */
 gsap.registerPlugin(ScrollTrigger);
 const lenis = new Lenis({ lerp: .09, smoothWheel: !calm, virtualScroll: ({ deltaY, event }) => {
+  // Đang cuộn mà sắp vượt qua hero thì dừng đúng ở hero
+  if (event.type === "wheel" && !event.ctrlKey && !$("#opt").open && !document.body.classList.contains("cart-open")) {
+    const top = $("#home").offsetTop, from = lenis.targetScroll, to = from + deltaY;
+    if ((from < top - 2 && to > top) || (from > top + 2 && to < top)) { event.preventDefault(); lenis.scrollTo(top); return false; }
+  }
   if (event.type === "wheel" && !event.ctrlKey && heroWheel(deltaY)) { event.preventDefault(); return false; }
   return true;
 } });
@@ -54,11 +59,7 @@ function navMotion() {
     tl.set(nav, { visibility: "visible" })
       .fromTo(nav, { clipPath: `circle(0% ${at})` }, { clipPath: `circle(160% ${at})`, duration: .85, ease: "power3.inOut" })
       .fromTo(links, { opacity: 0, x: -70, y: 30, rotation: -7 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: .8, stagger: .09, ease: "back.out(1.6)" }, .3)
-      .fromTo(foot,
-  { opacity: 0, x: 0, y: 30 },
-  { opacity: 1, x: 0, y: 0, duration: .5 },
-  .65
-);
+      .fromTo(foot, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5 }, .65);
   } else {
     tl.to([...links, foot], { opacity: 0, x: 50, duration: .25, stagger: .04, ease: "power2.in" })
       .to(nav, { clipPath: `circle(0% ${at})`, duration: .55, ease: "power3.inOut" }, .15)

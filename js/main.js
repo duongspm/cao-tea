@@ -245,7 +245,7 @@
   gsap.ticker.add(() => autoplay && autoplay.paused(hover || !onHome() || document.hidden));
 
   // ---------- Điều khiển: phím, cuộn, vuốt ----------
-  const onHome = () => window.scrollY < window.innerHeight * 0.5 && !document.body.classList.contains("cart-open") && !document.getElementById("opt").open;
+  const onHome = () => Math.abs(document.getElementById("home").getBoundingClientRect().top) < window.innerHeight * 0.5 && !document.body.classList.contains("cart-open") && !document.getElementById("opt").open;
   const nextSlide = () => onHome() && goTo((current + 1) % drinks.length);
   const prevSlide = () => onHome() && goTo((current - 1 + drinks.length) % drinks.length);
   window.addEventListener("keydown", (e) => {
@@ -256,7 +256,7 @@
   let wheelAt = 0;
   window.heroWheel = (dy) => {
     const d = Math.sign(dy);
-    if (!onHome() || window.scrollY > 10 || !d || (d > 0 && current === drinks.length - 1) || (d < 0 && current === 0)) return false;
+    if (!onHome() || Math.abs(document.getElementById("home").getBoundingClientRect().top) > 10 || !d || (d > 0 && current === drinks.length - 1) || (d < 0 && current === 0)) return false;
     if (Math.abs(dy) > 20 && Date.now() - wheelAt > 1400) { wheelAt = Date.now(); d > 0 ? nextSlide() : prevSlide(); }
     return true;
   };

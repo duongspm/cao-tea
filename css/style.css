@@ -195,7 +195,7 @@ body[data-theme="tea"] .bg__layer[data-bg="tea"] { opacity: 1; }
 .cup {
   position: absolute; left: 50%; bottom: 0;
   height: 100%;
-  transform: translateX(-50%);
+  /* transform: translateX(-50%); */
   will-change: transform, opacity, filter;
 }
 .cup img {
