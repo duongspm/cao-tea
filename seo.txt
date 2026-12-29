@@ -1,0 +1,34 @@
+
+<title>Cảo Tea – Trà Sữa, Trà Trái Cây & Cà Phê</title>
+
+<meta name="description" content="Cảo Tea mang đến những ly trà sữa, trà trái cây và cà phê thơm ngon với hương vị đặc trưng.">
+
+<meta name="keywords" content="Cảo Tea, trà sữa, cà phê, trà trái cây, milk tea, coffee">
+
+<meta name="robots" content="index, follow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="canonical" href="https://cao-tea.vercel.app/">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Cảo Tea">
+<meta property="og:title" content="Cảo Tea – Coffee • Tea • Milk Tea">
+<meta property="og:description" content="Thưởng thức hương vị, lan tỏa niềm vui. Khám phá menu Cảo Tea.">
+<meta property="og:url" content="https://cao-tea.vercel.app/">
+<meta property="og:image" content="https://cao-tea.vercel.app/assets/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cảo Tea – Coffee • Tea • Milk Tea">
+<meta name="twitter:description" content="Thưởng thức hương vị, lan tỏa niềm vui.">
+<meta name="twitter:image" content="https://cao-tea.vercel.app/assets/img/ogp.png">
