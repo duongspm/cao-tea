@@ -101,3 +101,13 @@ window.PARTICLE_SRC = {
   leaf: img("leaf"),
   lemon: img("lemon"),
 };
+
+/* ===== Giờ mở cửa, món tạm hết, giao hàng ===== */
+window.OPEN_HOURS = { open: "07:00", close: "22:00", offDays: [] };  // TODO: giờ thật; offDays: 0 = Chủ nhật ... 6 = Thứ 7
+window.SHOP.hours = `${OPEN_HOURS.open} – ${OPEN_HOURS.close}`;
+window.SOLD_OUT = [""];  // ví dụ: ["Trà Mãng Cầu", "Choco Mint"]
+window.DELIVERY = [    // TODO: fee tính theo nghìn đồng; để null = quán báo phí sau
+  { name: "Gần quán (dưới 2 km)", fee: null },
+  { name: "Từ 2 đến 5 km", fee: null }
+];
+window.PREP_MINUTES = 20;  // thời gian pha chế tối thiểu

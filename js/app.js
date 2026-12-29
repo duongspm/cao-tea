@@ -79,11 +79,14 @@ const rise = els => gsap.fromTo(els, { opacity: 0, y: 50 }, { opacity: 1, y: 0, 
 const LIMIT = 8, cards = $$(".product"), more = document.createElement("button");
 let filter = "all", open = false;
 more.className = "more"; $("#shopGrid").after(more);
-const matched = () => cards.filter(c => filter === "all" || c.dataset.type === filter);
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().trim();
+let query = "";
+const matched = () => cards.filter(c => (filter === "all" || c.dataset.type === filter) && plain($(".product__name", c).textContent).includes(query));
 function layout() {
-  const list = matched(), shown = open ? list : list.slice(0, LIMIT);
+  const list = matched(), shown = open || query ? list : list.slice(0, LIMIT);
+  $("#noResult").hidden = list.length > 0;
   cards.forEach(c => c.style.display = shown.includes(c) ? "" : "none");
-  more.hidden = list.length <= LIMIT;
+  more.hidden = !!query || list.length <= LIMIT;
   more.textContent = open ? "Thu gọn" : `Xem thêm ${list.length - LIMIT} món`;
   more.classList.toggle("is-open", open); more.setAttribute("aria-expanded", open);
   ScrollTrigger.refresh();
@@ -100,6 +103,18 @@ more.onclick = () => {
   if (!open) { open = true; deal(layout().slice(LIMIT)); return; }
   fold(matched().slice(LIMIT), () => { open = false; layout(); lenis.scrollTo("#filters", { offset: -110 }); });
 };
+$("#search").oninput = e => {
+  query = plain(e.target.value); open = false;
+  // đang tìm thì tìm trên toàn bộ menu
+  if (query && filter !== "all") { filter = "all"; $$(".filter").forEach(f => f.classList.toggle("is-active", f.dataset.filter === "all")); }
+  gsap.killTweensOf(cards);
+  gsap.fromTo(layout(), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35, stagger: .02, clearProps: "all" });
+};
+SOLD_OUT.forEach(n => {
+  const b = $(`[data-add="${n}"]`); if (!b) return;
+  b.closest(".product").classList.add("is-sold"); b.disabled = true; b.setAttribute("aria-label", `${n}: tạm hết`);
+  b.closest(".product").querySelector(".product__desc").textContent = "Tạm hết";
+});
 layout();
 gsap.set(cards, { opacity: 0 });
 ScrollTrigger.create({ trigger: "#shopGrid", start: "top 85%", once: true, onEnter: () => deal(layout()) });
@@ -117,6 +132,7 @@ function selection() {
 }
 const update = () => { $("#optQty").textContent = qty; $("#optTotal").textContent = money(selection().price * qty); };
 window.choose = (name, from = $("#orderBtn")) => {
+  if (SOLD_OUT.includes(name)) return toast(`${name} đang tạm hết, bạn chọn món khác nhé`);
   const r = from.getBoundingClientRect();
   dlg.style.setProperty("--x", `${r.left + r.width / 2 - innerWidth / 2}px`);
   dlg.style.setProperty("--y", `${r.top + r.height / 2 - innerHeight / 2}px`);
@@ -133,6 +149,46 @@ form.addEventListener("input", update);
 $(".step").onclick = e => { const b = e.target.closest("[data-q]"); if (b) { qty = Math.min(50, Math.max(1, qty + +b.dataset.q)); update(); } };
 dlg.addEventListener("click", e => e.target === dlg && dlg.close("x"));
 
+/* Giờ mở cửa (theo giờ Việt Nam), giờ nhận món, phí giao */
+const mins = t => { const [h, m] = t.split(":"); return h * 60 + +m; };
+const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const vnNow = () => new Date(Date.now() + 7 * 3600e3); // đọc bằng getUTC*
+function shopState() {
+  const n = vnNow(), now = n.getUTCHours() * 60 + n.getUTCMinutes(), day = n.getUTCDay();
+  const o = mins(OPEN_HOURS.open), c = mins(OPEN_HOURS.close), on = !OPEN_HOURS.offDays.includes(day);
+  return { now, o, c, day, isOpen: on && now >= o && now < c, today: on && now < c };
+}
+const co = $("#checkout"), sel = n => co.querySelector(`[name="${n}"]`);
+function fillTimes() {
+  const s = shopState(), keep = sel("time").value, list = [];
+  let day = 0;
+  if (!s.today || s.now + PREP_MINUTES > s.c) do day++; while (day < 7 && OPEN_HOURS.offDays.includes((s.day + day) % 7));
+  const from = day ? s.o + PREP_MINUTES : Math.max(s.now + PREP_MINUTES, s.o + PREP_MINUTES);
+  const date = new Date(vnNow().getTime() + day * 864e5), tag = day ? ` ngày ${date.getUTCDate()}/${date.getUTCMonth() + 1}` : " hôm nay";
+  if (!day && s.isOpen) list.push("Càng sớm càng tốt");
+  for (let m = Math.ceil(from / 15) * 15; m <= s.c; m += 15) list.push(hhmm(m) + tag);
+  sel("time").innerHTML = list.map(t => `<option>${t}</option>`).join("");
+  if (list.includes(keep)) sel("time").value = keep;
+}
+function status() {
+  const s = shopState();
+  $$(".js-status").forEach(e => {
+    e.textContent = s.isOpen ? `Đang mở cửa · đến ${OPEN_HOURS.close}` : `Đã đóng cửa · mở lúc ${OPEN_HOURS.open}${s.today && s.now < s.o ? " hôm nay" : ""}`;
+    e.classList.toggle("is-open", s.isOpen);
+  });
+}
+sel("zone").innerHTML = DELIVERY.map((z, i) => `<option value="${i}">${z.name} · ${z.fee == null ? "phí báo sau" : z.fee ? money(z.fee) : "miễn phí"}</option>`).join("");
+const zone = () => sel("method").value === "Giao tận nơi" ? DELIVERY[sel("zone").value] : null;
+function ship() {
+  const z = zone(), line = $("#shipLine");
+  sel("zone").hidden = sel("address").hidden = !z; line.hidden = !z;
+  if (z) line.textContent = z.fee == null ? "Phí giao: quán báo khi xác nhận đơn" : `Phí giao: ${money(z.fee)}`;
+  $("#cartTotal").textContent = money(total() + (z?.fee || 0));
+}
+sel("method").addEventListener("change", ship); sel("zone").addEventListener("change", ship);
+$("#cartBtn").addEventListener("click", fillTimes);
+status(); setInterval(status, 60000);
+
 /* Giỏ hàng */
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("caotea-cart")) || []; } catch {}
@@ -141,7 +197,7 @@ function draw() {
   try { localStorage.setItem("caotea-cart", JSON.stringify(cart)); } catch {}
   const n = cart.reduce((s, i) => s + i.qty, 0);
   $("#cartCount").textContent = n; $("#cartCount").classList.toggle("has-items", n > 0);
-  $("#cartEmpty").hidden = n > 0; $("#cartTotal").textContent = money(total());
+  $("#cartEmpty").hidden = n > 0; ship();
   $("#cartList").innerHTML = cart.map((i, k) => `<li class="cart-item"><img src="${find(i.name)?.image}" alt=""><div><div class="cart-item__name">${esc(i.name)}</div><small>${esc(i.info)}</small><div class="cart-item__price">${money(i.price)}</div></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Bớt">−</button><span>${i.qty}</span><button data-k="${k}" data-d="1" aria-label="Thêm">+</button></div></li>`).join("");
 }
 $("#cartList").onclick = e => {
@@ -182,13 +238,17 @@ function check(f, extra) {
 }
 $("#checkout").onsubmit = e => {
   e.preventDefault();
-  const v = check(e.target, v => !cart.length ? "Giỏ hàng đang trống." : v.method === "Giao tận nơi" && !v.address.trim() ? "Bạn chưa nhập địa chỉ giao." : "");
-  if (v) send(`ĐƠN CẢO TEA\n${cart.map(i => `- ${i.qty} x ${i.name} (${i.info})`).join("\n")}\nTổng: ${money(total())}\n${v.name} - ${v.phone}\n${v.method} ${v.address}`);
+  const sold = cart.find(i => SOLD_OUT.includes(i.name)), old = sel("time").value;
+  fillTimes();
+  const v = check(e.target, v => !cart.length ? "Giỏ hàng đang trống." : sold ? `${sold.name} đang tạm hết, bạn bỏ món này giúp quán.` : v.method === "Giao tận nơi" && !v.address.trim() ? "Bạn chưa nhập địa chỉ giao." : old && sel("time").value !== old ? "Giờ nhận đã qua, bạn kiểm tra lại giờ mới." : "");
+  if (!v) return;
+  const z = zone(), fee = z ? `Giao tận nơi (${z.name}): ${v.address}\nPhí giao: ${z.fee == null ? "quán báo sau" : money(z.fee)}` : "Lấy tại quán";
+  send(`ĐƠN CẢO TEA\n${cart.map(i => `- ${i.qty} x ${i.name} (${i.info})`).join("\n")}\n${fee}\nTổng: ${money(total() + (z?.fee || 0))}${z && z.fee == null ? " (chưa gồm phí giao)" : ""}\nGiờ nhận: ${v.time}\n${v.name} - ${v.phone}`);
 };
 $("#contactForm").onsubmit = e => {
   e.preventDefault();
   const v = check(e.target, v => v.msg.trim() ? "" : "Bạn chưa viết lời nhắn.");
   if (v) send(`LIÊN HỆ CẢO TEA\n${v.name} - ${v.phone}\n${v.msg}`);
 };
-draw();
+draw(); fillTimes();
 })();

@@ -771,3 +771,16 @@ body {
   overflow:clip;
   overscroll-behavior:auto;
 }
+/* ===== Trạng thái quán, tìm món, món tạm hết, giao hàng ===== */
+.status{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px;color:#a3442b}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.status.is-open{color:#3f7a2e}
+.search{display:block;width:min(420px,100%);margin-bottom:18px;padding:13px 20px;border:1px solid var(--line);border-radius:99px;background:#fffaf1cc;color:var(--text);font:16px var(--sans)}
+.search:focus{outline:2px solid #a96b32;outline-offset:2px}
+.no-result{padding:30px 0;color:var(--muted)}
+.product.is-sold{cursor:default}.product.is-sold .product__media img{filter:grayscale(1);opacity:.45}
+.product.is-sold .product__desc{color:#a3442b;font-weight:500}
+.product.is-sold .add-btn{opacity:.3;pointer-events:none}.product.is-sold .add-btn::after{content:none}
+#checkout [hidden],.ship[hidden]{display:none}
+.ship{font-size:13px;color:var(--muted)}.time{font-size:13px}.time select{margin-top:4px}
+@media(max-width:720px){.status{justify-content:center}}

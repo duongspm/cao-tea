@@ -87,6 +87,7 @@
     </div>
     <div class="particles" id="particles" aria-hidden="true"></div>
     <section class="hero__left">
+      <p class="status js-status"></p>
       <h1 class="title" id="title"></h1>
       <p class="desc" id="desc"></p>
       <button class="btn" id="orderBtn"><span>Đặt ngay</span></button>
@@ -116,7 +117,9 @@
           Đặt trước, đến quán lấy hoặc giao tận nơi.
         </p>
       </header>
+      <input class="search" id="search" type="search" placeholder="Tìm món, ví dụ: trà đào" aria-label="Tìm món" autocomplete="off" />
       <div class="filters" id="filters" data-anim></div>
+      <p class="no-result" id="noResult" hidden>Không tìm thấy món nào. Bạn thử từ khóa khác nhé.</p>
       <div class="shop-grid" id="shopGrid"></div>
     </div>
   </section>
@@ -139,6 +142,7 @@
             <div data-anim>
               <dt>Giờ mở cửa</dt>
               <dd class="js-hours"></dd>
+              <dd class="status js-status"></dd>
             </div>
             <div data-anim>
               <dt>Điện thoại</dt>
@@ -180,6 +184,7 @@
         Giỏ đang trống. Chọn món trong menu nhé.
       </p>
       <form class="cart__foot" id="checkout" novalidate>
+        <p class="ship" id="shipLine" hidden></p>
         <div class="cart__total">
           <span>Tổng</span><strong id="cartTotal"></strong>
         </div>
@@ -189,6 +194,8 @@
           <option>Lấy tại quán</option>
           <option>Giao tận nơi</option>
         </select><input name="address" placeholder="Địa chỉ (nếu giao)" aria-label="Địa chỉ" />
+        <select name="zone" aria-label="Khu vực giao" hidden></select>
+        <label class="time">Giờ nhận món<select name="time"></select></label>
         <p class="form-error" role="alert"></p>
         <button class="btn btn--solid cart__checkout">
           <span>Gửi đơn qua Zalo</span></button><a class="btn js-call"><span>Gọi quán</span></a>
