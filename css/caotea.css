@@ -766,3 +766,8 @@ body {
   overflow-x: clip;
   overflow-y: visible;
 }
+/* Sửa lỗi vuốt trên điện thoại bị kẹt ở Menu / Liên hệ */
+.page{
+  overflow:clip;
+  overscroll-behavior:auto;
+}

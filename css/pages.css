@@ -42,7 +42,7 @@
   position: fixed; inset: 0;
   z-index: 6;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* overscroll-behavior: contain; */
   backdrop-filter: blur(2px);
 }
 .page__inner {
