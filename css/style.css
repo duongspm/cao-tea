@@ -99,7 +99,21 @@ body[data-theme="tea"] .bg__layer[data-bg="tea"] { opacity: 1; }
 }
 .particle img { width: 100%; height: auto; }
 .particle.is-front { z-index: 6; }
+.cursor-leaf-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
 
+.cursor-leaf {
+  position: absolute;
+  width: 30px;
+  height: auto;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
 /* ---------- Header ---------- */
 .header {
   position: fixed; top: 0; left: 0; right: 0;

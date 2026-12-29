@@ -275,6 +275,57 @@
     mouse.x = e.clientX / window.innerWidth - 0.5;
     mouse.y = e.clientY / window.innerHeight - 0.5;
   });
+  const cursorLeavesEnabled =
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (cursorLeavesEnabled) {
+    const leafLayer = document.createElement("div");
+    leafLayer.className = "cursor-leaf-layer";
+    leafLayer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(leafLayer);
+
+    let lastLeafAt = 0;
+    const random = (min, max) => min + Math.random() * (max - min);
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+
+      const now = performance.now();
+      if (now - lastLeafAt < 80) return;
+      lastLeafAt = now;
+
+      const leaf = document.createElement("img");
+      leaf.className = "cursor-leaf";
+      leaf.src = PSRC.leaf;
+      leaf.alt = "";
+      leaf.draggable = false;
+      leaf.style.left = `${e.clientX - 15}px`;
+      leaf.style.top = `${e.clientY - 15}px`;
+      leafLayer.appendChild(leaf);
+
+      gsap.fromTo(
+        leaf,
+        {
+          x: random(-4, 4),
+          y: random(-4, 4),
+          rotation: random(-35, 35),
+          scale: random(0.8, 1.1),
+          opacity: 0.9,
+        },
+        {
+          x: random(-35, 35),
+          y: random(25, 65),
+          rotation: random(-160, 160),
+          scale: 0.25,
+          opacity: 0,
+          duration: 1.1,
+          ease: "power2.out",
+          onComplete: () => leaf.remove(),
+        },
+      );
+    });
+  }
   const cupX = gsap.quickTo(cupStage, "x", { duration: 1.2, ease: "power3.out" });
   const cupRot = gsap.quickTo(cupStage, "rotation", { duration: 1.2, ease: "power3.out" });
   const mqY = gsap.quickTo(".marquee", "y", { duration: 1.4, ease: "power3.out" });
