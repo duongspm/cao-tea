@@ -5,3 +5,50 @@
 
 menu pc fontsize to hơn xíu
     .nav { font-size: 18px;}
+
+
+.cup-stage 
+    margin-bottom: 1vh;
+
+font-size: 15px -> font-size: 16px
+
+.btn
+    font-size: 16px
+
+.title { font-size: clamp(40px, 5.4vw, 78px); }
+
+.desc { font-size: 16.5px; }
+
+.tagline { font-size: clamp(34px, 4.2vw, 44px); }
+.tagline-desc { font-size: 18px; }
+
+.more[hidden] {
+  display: none;
+}
+
+.add-btn{display: flex;
+align-items: center;
+justify-content: center;
+line-height: 1;
+font-family: Arial, sans-serif;
+font-weight: 400;}
+
+.backword{top:1em;}
+
+.logo img{height:68px;}
+
+--------
+sp
+
+.burger span { height: 2px;}
+.header .logo img{height:50px}
+.nav {
+        padding: 100px 28px calc(28px + env(safe-area-inset-bottom));}
+--------
+app.js
+
+.fromTo(foot,
+  { opacity: 0, x: 0, y: 30 },
+  { opacity: 1, x: 0, y: 0, duration: .5 },
+  .65
+);
